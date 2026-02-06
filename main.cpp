@@ -93,4 +93,52 @@ class TicTacToe
         const std::vector<int>& getBoard() const{
             return board;
         }
+};
+
+int main()
+{
+    TicTacToe game;
+    int moveIndex;
+
+    std::cout<<"=== Tic Tac Toe AI Engine ===\n";
+
+    while(true)
+    {
+        game.printBoard();
+
+        //1.check game over condition
+        int winner = game.checkWin();
+        if(winner ==1)
+        {
+            std::cout<<"Player X Wins!\n";
+            break;
+        }
+        if(winner==-1)
+        {
+            std::cout<<"Player O Wins!\n";
+            break;
+        }
+        if(game.isFull())
+        {
+            std::cout<<"It's a Draw!\n";
+            break;
+        }
+
+        //2. get input
+        std::cout<<"Enter move (0-8): ";
+        std::cin>>moveIndex;
+
+        //3.execute move
+        //we check if move is valid , with bool return value
+        if(!game.makeMove(moveIndex))
+        {
+            std::cout<<"Invalid Move! Try again.\n";
+            ///continue till valid move from same player
+        }
+
+        std::cout<<"\n\n";
+
+    }
+    return 0;
 }
+
